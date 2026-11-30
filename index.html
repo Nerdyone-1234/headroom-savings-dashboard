@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Headroom – Einsparung</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 class="site-title">Headroom <small>Einsparung</small></h1>
+      <div class="live-time" role="status" aria-live="polite">
+        <span class="status-dot" id="statusDot"></span><span id="liveTime">–</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-label="Gesamt heute" id="hero"></section>
+    <section class="grid" aria-label="Maschinen" id="machines"></section>
+    <p class="note">Mac meldet alle 10 Minuten, Server und CAD alle 5 Minuten. Die Seite aktualisiert sich selbst.</p>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
