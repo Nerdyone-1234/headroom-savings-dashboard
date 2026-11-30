@@ -1,21 +1,21 @@
-# headroom-seite
+# headroom-savings-dashboard
 
-Kleine Übersichtsseite für die Token-Einsparung von [Headroom](https://github.com/headroomlabs-ai/headroom) auf mehreren Rechnern, im Apple-Glas-Stil (Dark/Light, ohne externe Abhängigkeiten).
+A small dashboard that shows the token savings of [Headroom](https://github.com/headroomlabs-ai/headroom) across several machines, styled with Apple-like glass morphism (dark/light, no external dependencies).
 
-## Bestandteile
+## Components
 
-- `index.html`, `styles.css`, `main.js` – statische Seite, liest `data/<name>.json` und lädt sich jede Minute neu.
-- `collect.py` – läuft auf dem Server (z. B. per systemd-Timer alle 5 Minuten) und schreibt `data/server.json` und `data/cad.json` aus `headroom savings --json`.
-- `push-mac.py` – läuft auf dem Mac (z. B. per LaunchAgent alle 10 Minuten) und schiebt `data/mac.json` per SSH auf den Server. Ziel über `HEADROOM_SERVER=user@host` setzen.
+- `index.html`, `styles.css`, `main.js` – static page that reads `data/<name>.json` and refreshes itself every minute.
+- `collect.py` – runs on the server (e.g. via a systemd timer every 5 minutes) and writes `data/server.json` and `data/cad.json` from `headroom savings --json`.
+- `push-mac.py` – runs on the Mac (e.g. via a LaunchAgent every 10 minutes) and pushes `data/mac.json` to the server over SSH. Set the target with `HEADROOM_SERVER=user@host`.
 
-## Betrieb
+## Usage
 
 ```bash
-# Server: Seite ausliefern
+# Server: serve the page
 cd /opt/headroom-seite && python3 -m http.server 8090
 
-# Mac: Stand hochschieben
-HEADROOM_SERVER=root@dein-server python3 push-mac.py
+# Mac: push the current numbers
+HEADROOM_SERVER=root@your-server python3 push-mac.py
 ```
 
-Die Messdaten (`data/*.json`) sind nicht im Repository.
+The measurement data (`data/*.json`) is not part of the repository.
