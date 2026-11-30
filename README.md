@@ -19,3 +19,7 @@ HEADROOM_SERVER=root@your-server python3 push-mac.py
 ```
 
 The measurement data (`data/*.json`) is not part of the repository.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
